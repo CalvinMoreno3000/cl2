@@ -105,6 +105,14 @@ public class Region{
 		for (int i = 0; i < trainerInRegion.length; i++){
 			if (trainerInRegion[i] != null && trainerInRegion[i].getName().equals(name)){
 				trainerInRegion[i] = null;
+				for (int r = 0; r < 5; r++){
+					for(int c = 0; c < 5; c++){
+						if (regionMap[r][c].equals("TRAINER:" + name.trim())){
+							regionMap[r][c] = "EMPTY";
+						}
+
+					}
+				}
 				return;
 			
 			}
@@ -142,14 +150,21 @@ public class Region{
 	
 	
 	public void addWildPokemon(Pokemon p){
-		for (int i = 0; i < wildPokemonRegion.length; i++){
-			if (wildPokemonRegion[i] == null){
-				wildPokemonRegion[i] = p;
-				return;
-			}
-			
-		}
-		System.out.println("Region is full.");
+		Random rand = new Random();
+    	for (int i = 0; i < wildPokemonRegion.length; i++){
+        	if (wildPokemonRegion[i] == null){
+            	wildPokemonRegion[i] = p;
+            	int row = rand.nextInt(5);
+            	int col = rand.nextInt(5);
+            	while(!regionMap[row][col].equals("EMPTY")){
+               		row = rand.nextInt(5);
+                	col = rand.nextInt(5);
+            }
+            regionMap[row][col] = "POKEMON:" + p.getName();
+            return;
+        }
+    }
+    	System.out.println("Region is full.");
 		
 	}
 
@@ -181,10 +196,11 @@ public class Region{
 	public void printMap(){
 		for (int i = 0; i < regionMap.length; i++){
 			for(int j = 0; j < regionMap[i].length; j++){
-				System.out.print(regionMap[i][j] + " ");
+				System.out.print("[" + regionMap[i][j] + "]");
 			}
+			System.out.println();
 		}
-		System.out.println();
+		
 	}
 
 	public void getDetails(){
@@ -271,7 +287,7 @@ public class Region{
             System.out.println("No wild Pokemon in region.");
         	}
     	}
-	}
+}
 
 
 

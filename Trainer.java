@@ -7,6 +7,8 @@ public class Trainer{
 
 	public Trainer(String name){
 		this.name = name;
+		pokemonTeam = new Pokemon[6];
+		badges = new String[5];
 		
 	}
 
@@ -68,7 +70,7 @@ public class Trainer{
 			}
 				
 		}
-		System.out.println("Team is full.")
+		System.out.println("Team is full.");
 	}
 
 	public void removePokemon(String name){
@@ -95,11 +97,16 @@ public class Trainer{
 
 	public void getDetails(){
 		System.out.println("Name: " + name);
-		for( int i = 0; i < pokemonTeam.length; i++)
+		for( int i = 0; i < pokemonTeam.length; i++){
 			if (pokemonTeam[i] != null){
 				System.out.println(pokemonTeam[i].getName());
+			}
 		}
-		System.out.println("Badges: " + badges);
+		for(int i = 0; i < badges.length; i++){
+    		if(badges[i] != null){
+        		System.out.println("Badge: " + badges[i]);
+    	}
+	}
 		System.out.println("PokemonChampion: " + pokemonChampion);
 		if(partner != null){
     	System.out.println("Partner: " + partner.getName());

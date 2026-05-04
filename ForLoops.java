@@ -13,6 +13,7 @@ public class ForLoops {
 
 		for(int i = 0; i < grades.length; i++) {
 			System.out.println(grades[i]);
+			
 		}
 
 	}

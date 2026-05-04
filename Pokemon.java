@@ -105,11 +105,17 @@ public class Pokemon{
 			System.out.println("The Pokemon has already evolved");
 			return; 
 		}
+		if(evolvesTo == null){
+        System.out.println("This Pokemon cannot evolve.");
+        return;
+    }
+		
 		setName(evolvesTo);
-
 		level = level + 1;
 		health = health + 20;
 		attackDamage = attackDamage + 3;
+		hasEvolved = true;
+		System.out.println("Your Pokemon has evolved into" + getName());
 		
 
 	}
